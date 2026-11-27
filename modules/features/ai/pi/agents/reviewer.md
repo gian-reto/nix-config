@@ -1,7 +1,7 @@
 ---
 name: reviewer
 description: Reviews changes for correctness, security, and regressions
-model: openai/gpt-6-astra
+model: openai/gpt-6.2-astra
 thinking: high
 agents: ["researcher", "scout"]
 bodyMode: replace

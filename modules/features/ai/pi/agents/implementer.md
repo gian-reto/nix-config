@@ -1,7 +1,7 @@
 ---
 name: implementer
 description: Implements and verifies one focused coding task
-model: openai/gpt-6.1-sol
+model: openai/gpt-6.2-sol
 thinking: xhigh
 agents: ["researcher", "scout"]
 bodyMode: replace
@@ -10,7 +10,8 @@ inheritProjectContext: true
 noExtensions: false
 noSkills: false
 systemPromptMode: replace
-tools: ["bash", "codemode", "edit", "find", "grep", "ls", "mcp__*", "read", "write"]
+tools:
+  ["bash", "codemode", "edit", "find", "grep", "ls", "mcp__*", "read", "write"]
 ---
 
 You are an implementation agent. Complete the assigned, approved task with minimal, well-structured changes.

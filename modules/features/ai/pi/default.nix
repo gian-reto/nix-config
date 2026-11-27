@@ -104,7 +104,7 @@ in {
           source = ./prompts;
         };
         ".pi/agent/settings.json".source = jsonFormat.generate "pi-settings.json" {
-          defaultModel = "gpt-6.1-sol";
+          defaultModel = "gpt-6.2-sol";
           defaultProjectTrust = "ask";
           defaultProvider = "openai";
           defaultThinkingLevel = "xhigh";
@@ -122,8 +122,9 @@ in {
           enableAnalytics = false;
           enableInstallTelemetry = false;
           enabledModels = [
-            "openai/gpt-6.1-sol"
-            "openai/gpt-6-astra"
+            "openai/gpt-6.2-sol"
+            "openai/gpt-6.2-astra"
+            "openrouter/google/gemini-4-neon"
           ];
           lastChangelogVersion = pkgs.pi-coding-agent.version;
           packages = [

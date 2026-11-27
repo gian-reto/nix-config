@@ -1,7 +1,7 @@
 ---
 name: researcher
 description: Researches current external technical information with MCP sources
-model: openai/gpt-6.1-sol
+model: openai/gpt-6.2-sol
 thinking: xhigh
 bodyMode: replace
 inheritGlobalContext: true

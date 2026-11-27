@@ -1,7 +1,7 @@
 ---
 name: scout
 description: Finds relevant code, conventions, and tests in the local codebase
-model: openai/gpt-6.1-sol
+model: openai/gpt-6.2-sol
 thinking: xhigh
 bodyMode: replace
 inheritGlobalContext: true
