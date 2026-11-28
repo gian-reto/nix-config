@@ -160,6 +160,10 @@
       HSA_OVERRIDE_GFX_VERSION = "10.3.0"; # `gfx1030` for RX 6900 XT.
       AMD_VULKAN_ICD = "RADV"; # Force RADV over AMDVLK.
     };
+    services.lact.enable = true;
+    environment.etc."lact/config.yaml".source = ./lact.yaml;
+    systemd.services.lactd.restartTriggers = [./lact.yaml];
+
     systemd.tmpfiles.rules = [
       "L+    /opt/rocm/hip   -    -    -     -    ${pkgs.rocmPackages.clr}"
     ];
