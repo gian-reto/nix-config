@@ -1,5 +1,6 @@
 {
   inputs,
+  lib,
   pkgs,
   ...
 }: {
@@ -12,6 +13,8 @@
   ];
 
   config.os = {
+    boot.loader.systemd-boot.configurationLimit = lib.mkDefault 8;
+
     hardware.enableRedistributableFirmware = true;
 
     programs = {
