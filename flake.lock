@@ -1379,17 +1379,17 @@
         "teslamate": "teslamate"
       },
       "locked": {
-        "lastModified": 1795998148,
-        "narHash": "sha256-LFeJOTvQH41QVFEna62JdKhsoLBLuIjQqjn4MjIRvsM=",
+        "lastModified": 1796005221,
+        "narHash": "sha256-8U9M59zy04So/iotZZGsGDtK5FwWARgeboOSYPhjY+M=",
         "ref": "main",
-        "rev": "a2a6eefcbe3a78205d0446860260e440ca694190",
-        "revCount": 148,
+        "rev": "1807ea3399b263e726ad7644c8f01ceeef435a24",
+        "revCount": 152,
         "type": "git",
         "url": "ssh://git@github.com/gian-reto/nix-services"
       },
       "original": {
         "ref": "main",
-        "rev": "a2a6eefcbe3a78205d0446860260e440ca694190",
+        "rev": "1807ea3399b263e726ad7644c8f01ceeef435a24",
         "type": "git",
         "url": "ssh://git@github.com/gian-reto/nix-services"
       }
