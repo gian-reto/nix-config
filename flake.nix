@@ -189,7 +189,7 @@
     };
 
     nix-services = {
-      url = "git+ssh://git@github.com/gian-reto/nix-services?ref=main&rev=224a0c024a57b217ae701960336f0ae71bf81218";
+      url = "git+ssh://git@github.com/gian-reto/nix-services?ref=main&rev=f9dc9c2779c41a2666eafb916683d2bb343b20b1";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.sops-nix.follows = "sops-nix";
     };
