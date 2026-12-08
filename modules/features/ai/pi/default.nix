@@ -67,7 +67,10 @@ in {
 
   config.hm = lib.mkIf config.features.ai.enable {
     home = {
-      packages = [pi];
+      packages = [
+        pi
+        pkgs.claude-code
+      ];
 
       file = let
         jsonFormat = pkgs.formats.json {};
@@ -85,6 +88,13 @@ in {
             ```
           '';
         ".pi/agent/agents".source = ./agents;
+        ".pi/agent/claude-bridge.json".source = jsonFormat.generate "pi-claude-bridge.json" {
+          provider = {
+            longContextExtraUsage = false;
+            pathToClaudeCodeExecutable = lib.getExe pkgs.claude-code;
+            plan = "max";
+          };
+        };
         ".pi/agent/extensions/herdr-agent-state.ts".source = "${pkgs.herdr.src}/src/integration/assets/pi/herdr-agent-state.ts";
         ".pi/agent/extensions/pi-permission-system/config.json".source = jsonFormat.generate "pi-permissions.json" permissions;
         # A stub directory prevents the permissions extension from persisting changes.
@@ -122,6 +132,7 @@ in {
           enableAnalytics = false;
           enableInstallTelemetry = false;
           enabledModels = [
+            "claude-bridge/*"
             "openai/gpt-6.2-sol"
             "openai/gpt-6.2-astra"
             "openrouter/google/gemini-4-neon"
@@ -129,6 +140,7 @@ in {
           lastChangelogVersion = pkgs.pi-coding-agent.version;
           packages = [
             "${extensionPackages.piApparmorExecutor}"
+            "${extensionPackages.piClaudeBridge}"
             "${extensionPackages.piHerdrPermissions}"
             "${extensionPackages.piHerdsman}"
           ];
