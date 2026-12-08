@@ -1,8 +1,8 @@
 ---
 name: scout
 description: Finds relevant code, conventions, and tests in the local codebase
-model: openai/gpt-6.2-sol
-thinking: xhigh
+model: claude-bridge/claude-opus-5-5
+thinking: medium
 bodyMode: replace
 inheritGlobalContext: true
 inheritProjectContext: true

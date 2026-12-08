@@ -114,10 +114,10 @@ in {
           source = ./prompts;
         };
         ".pi/agent/settings.json".source = jsonFormat.generate "pi-settings.json" {
-          defaultModel = "gpt-6.2-sol";
+          defaultModel = "claude-opus-5-5";
           defaultProjectTrust = "ask";
-          defaultProvider = "openai";
-          defaultThinkingLevel = "xhigh";
+          defaultProvider = "claude-bridge";
+          defaultThinkingLevel = "high";
           defaultTools = [
             "bash"
             "codemode"
@@ -132,7 +132,8 @@ in {
           enableAnalytics = false;
           enableInstallTelemetry = false;
           enabledModels = [
-            "claude-bridge/*"
+            "claude-bridge/claude-opus-5-5"
+            "claude-bridge/claude-fable-5-2"
             "openai/gpt-6.2-sol"
             "openai/gpt-6.2-astra"
             "openrouter/google/gemini-4-neon"

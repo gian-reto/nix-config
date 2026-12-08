@@ -1,8 +1,8 @@
 ---
 name: implementer
 description: Implements and verifies one focused coding task
-model: openai/gpt-6.2-sol
-thinking: xhigh
+model: claude-bridge/claude-opus-5-5
+thinking: high
 agents: ["researcher", "scout"]
 bodyMode: replace
 inheritGlobalContext: true
