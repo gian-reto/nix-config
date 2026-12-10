@@ -68,6 +68,7 @@ in {
                 gaslight = pkg: pkg.overrideAttrs {meta.license.free = true;};
                 marketplaceExtensions = with extensions.vscode-marketplace; [
                   amatiasq.sort-imports
+                  biomejs.biome
                   csstools.postcss
                   dbaeumer.vscode-eslint
                   dnut.rewrap-revived
@@ -83,6 +84,7 @@ in {
                   thenuprojectcontributors.vscode-nushell-lang
                   theqtcompany.qt-core
                   theqtcompany.qt-qml
+                  tombi-toml.tombi
                   wayou.vscode-todo-highlight
                   wholroyd.jinja
                   yzhang.markdown-all-in-one
