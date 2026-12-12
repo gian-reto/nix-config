@@ -37,6 +37,10 @@
           echo "The Pi filesystem policy requires AppArmor user-namespace mediation support." >&2
           exit 1
         fi
+        if [[ ! -e /sys/kernel/security/apparmor/features/network_v9/af_unix ]]; then
+          echo "The Pi filesystem policy requires AppArmor Unix socket mediation support." >&2
+          exit 1
+        fi
       ''
     ];
     runtimePkgs =
