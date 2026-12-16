@@ -18,6 +18,10 @@ in {
   };
 
   config.hm = lib.mkIf config.features.vscode.enable {
+    # Biome needs a global binary for files outside of a workspace. Workspaces
+    # still prefer the version from their own `node_modules`.
+    home.packages = [pkgs.biome];
+
     xdg.mimeApps = {
       enable = true;
 
