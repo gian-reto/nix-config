@@ -139,7 +139,7 @@ in {
             "claude-bridge/claude-opus-5-5"
             "claude-bridge/claude-fable-5-2"
             "openai/gpt-6.2-sol"
-            "openai/gpt-6.2-astra"
+            "openai/gpt-6.3-astra"
             "openrouter/google/gemini-4-neon"
           ];
           lastChangelogVersion = pkgs.pi-coding-agent.version;
