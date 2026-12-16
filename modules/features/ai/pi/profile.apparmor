@@ -16,7 +16,10 @@ profile "@profileName@" flags=(mediate_deleted) {
   unix (send, receive) peer=(label="@profileName@"),
 
   # Named execution brokers and signalling Pi could escape confinement.
-  audit deny /{run,var/run}/{dbus,systemd,podman}/** rwkl,
+  audit deny /{run,var/run}/{dbus,podman}/** rwkl,
+  audit deny /{run,var/run}/systemd/** wkl,
+  # DNS clients need to read the resolver settings in `/run/systemd/resolve/`.
+  audit deny /{run,var/run}/systemd/{,[^r]*,r,r[^e]*,re,re[^s]*,res,res[^o]*,reso,reso[^l]*,resol,resol[^v]*,resolv,resolv[^e]*,resolve?*}{,/**} r,
   audit deny /{run,var/run}/user/*/{bus,systemd/**,podman/**,docker.sock} rwkl,
   audit deny /{run,var/run}/docker.sock rwkl,
   audit deny /nix/var/nix/daemon-socket/** rwkl,
