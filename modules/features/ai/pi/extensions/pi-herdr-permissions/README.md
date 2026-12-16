@@ -16,4 +16,4 @@ pnpm format
 
 The local development dependencies provide Pi and Node types for TypeScript and editor support. Pi supplies its API at runtime, so this extension has no runtime dependencies or compilation step. Home Manager installs the directory, and Pi discovers its `index.ts` entry point.
 
-Only the TUI session hosting a visible permission dialog is marked blocked, including dialogs forwarded from child agents. The requesting child pane and pi-herdsman's `ask_owner` state are not covered.
+Only the TUI session hosting a visible permission dialog is marked blocked, including dialogs forwarded from child agents. The requesting child pane and pi-herdsman's `await_owner` state are not covered.

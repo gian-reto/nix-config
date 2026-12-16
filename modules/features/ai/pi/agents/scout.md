@@ -4,6 +4,7 @@ description: Finds relevant code, conventions, and tests in the local codebase
 model: claude-bridge/claude-opus-5-5
 thinking: medium
 bodyMode: replace
+extensions: []
 inheritGlobalContext: true
 inheritProjectContext: true
 noExtensions: false

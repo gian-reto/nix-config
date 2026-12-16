@@ -8,5 +8,4 @@ final: prev:
   # https://github.com/marlonrichert/zsh-autocomplete/issues/891.
   zsh-autocomplete = prev.callPackage ./zsh-autocomplete {};
 }
-// (import ./pi-coding-agent final prev)
 // (import ./voxtype final prev)

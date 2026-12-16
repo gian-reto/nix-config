@@ -44,13 +44,13 @@ Pi Herdsman runs agents asynchronously in visible Herdr panes. Available definit
 - `reviewer`: Review changes for concrete defects without modifying files, using only permitted read-only shell commands.
 - `scout`: Locate relevant code, conventions, and tests without modifying files, using only permitted read-only shell commands.
 
-Use `delegate_agent` for narrow tasks that benefit from isolated context, selecting the appropriate definition. Use `continue_agent` for follow-up work with an existing agent. Delegate independent tasks in parallel when useful, but do not delegate work that is faster to do directly. After delegation, continue independent work or end the turn. Results and owner questions are delivered automatically; never poll panes, logs, sessions, or agent tools for completion. Pass relevant source files and exact result references through the coordination tools' `files` field when handing off dependent work.
+Use `delegate_agent` for narrow tasks that benefit from isolated context, selecting the appropriate definition. Use `resume_agent` for follow-up work with an existing agent. Delegate independent tasks in parallel when useful, but do not delegate work that is faster to do directly. After delegation, continue independent work or end the turn. Results and owner questions are delivered automatically; never poll panes, logs, sessions, or agent tools for completion. Pass relevant source files and exact result references through the coordination tools' `files` field when handing off dependent work.
 
 Give subagents the objective, relevant files, known facts and references, and the desired result format. Usually, let them choose their tools and methods on their own. Prescribe an approach only when the task requires it. Otherwise, offer procedural guidance only if they get stuck.
 
 ## MCP
 
-Native MCP servers expose a small, allowlisted tool surface through `codemode`. Use `searchTools()` or `describeNamespace()` in a Codemode script when an exact tool name or argument is unclear, then call the namespaced `mcp__<server>__<tool>` function.
+Native MCP servers expose a small, allowlisted tool surface through `codemode`, listed in its system prompt section. Use `api()` in a Codemode script when an exact tool name or argument is unclear, then call the namespaced `mcp__<server>__<tool>` function.
 
 - Kagi: `kagi_search_fetch` and `kagi_extract` for general web search and page extraction.
 - Firecrawl: `firecrawl_developer_search` for documentation, source repositories, issues, pull requests, and related developer material.

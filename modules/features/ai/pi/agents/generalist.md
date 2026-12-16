@@ -3,6 +3,7 @@ name: generalist
 description: Handles bounded, approved tasks that do not fit a specialized agent
 agents: ["researcher", "scout"]
 bodyMode: replace
+extensions: []
 inheritGlobalContext: true
 inheritProjectContext: true
 noExtensions: false

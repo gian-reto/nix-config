@@ -5,6 +5,7 @@ model: claude-bridge/claude-opus-5-5
 thinking: high
 agents: ["researcher", "scout"]
 bodyMode: replace
+extensions: []
 inheritGlobalContext: true
 inheritProjectContext: true
 noExtensions: false

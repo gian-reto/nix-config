@@ -4,6 +4,7 @@ description: Researches current external technical information with MCP sources
 model: claude-bridge/claude-opus-5-5
 thinking: high
 bodyMode: replace
+extensions: []
 inheritGlobalContext: true
 inheritProjectContext: true
 noExtensions: false

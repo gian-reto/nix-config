@@ -5,6 +5,7 @@ model: claude-bridge/claude-fable-5-2
 thinking: high
 agents: ["researcher", "scout"]
 bodyMode: replace
+extensions: []
 inheritGlobalContext: true
 inheritProjectContext: true
 noExtensions: false

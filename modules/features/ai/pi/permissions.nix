@@ -153,29 +153,41 @@
     search_context = "allow";
 
     # Tools of `pi-herdsman`.
-    ask_owner = "allow";
     attach_handoff = "allow";
-    continue_agent = "allow";
+    await_owner = "allow";
     delegate_agent = "allow";
     delegate_work = "allow";
+    git_inspect = "allow";
+    git_manage = "ask";
     inspect_agent = "allow";
     inspect_staff = "allow";
     integrate_branch = "ask";
     interrupt_agent = "allow";
     list_agents = "allow";
+    list_environment = "allow";
     list_peers = "allow";
     list_staff = "allow";
+    load_skill = "allow";
+    message_chief = "allow";
+    message_manager = "allow";
     message_peer = "allow";
     message_staff = "allow";
-    message_supervisor = "allow";
+    notify_owner = "allow";
+    open_workspace = "allow";
+    prepare_repository = "ask";
     read_agent_transcript = "allow";
     read_evidence = "allow";
     read_staff_transcript = "allow";
     remove_worktree = "ask";
+    rename_workspace = "allow";
     reply_agent = "allow";
+    resume_agent = "allow";
+    resume_manager = "allow";
     resume_work = "allow";
+    start_coordinator = "allow";
     steer_agent = "allow";
     stop_agent = "allow";
+    stop_hierarchy = "ask";
     stop_lead = "allow";
   };
 }

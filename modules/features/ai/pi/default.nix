@@ -101,8 +101,8 @@ in {
         };
         ".pi/agent/extensions/herdr-agent-state.ts".source = "${pkgs.herdr.src}/src/integration/assets/pi/herdr-agent-state.ts";
         ".pi/agent/extensions/pi-permission-system/config.json".source = jsonFormat.generate "pi-permissions.json" permissions;
-        # A stub directory prevents the permissions extension from persisting changes.
-        ".pi/agent/extensions/pi-permission-system/config.json.tmp/.keep".text = "";
+        # The extension refuses to overwrite a symlinked local config, so it cannot persist changes.
+        ".pi/agent/extensions/pi-permission-system/config.local.json".text = "{}";
         ".pi/agent/keybindings.json".source = ./keybindings.json;
         ".pi/agent/mcp.json".source = jsonFormat.generate "pi-mcp.json" (import ./mcp.nix {inherit inputs lib pkgs;});
         ".pi/agent/pi-apparmor-executor/config.json".source = jsonFormat.generate "pi-apparmor-executor.json" {
@@ -134,7 +134,6 @@ in {
           ];
           deviceId = deviceIdentifier;
           enableAnalytics = false;
-          enableInstallTelemetry = false;
           enabledModels = [
             "claude-bridge/claude-opus-5-5"
             "claude-bridge/claude-fable-5-2"

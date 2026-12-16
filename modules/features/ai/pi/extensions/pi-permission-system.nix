@@ -5,12 +5,19 @@
   lib,
   stdenvNoCC,
 }: let
-  version = "42.0.0";
+  version = "53.0.0";
   source = fetchurl {
     url = "https://registry.npmjs.org/@gotgenes/pi-permission-system/-/pi-permission-system-${version}.tgz";
-    hash = "sha512-imhOymTbnj1iqnJDujqtnp79Su63PyQ+SAP0UqooC2E9yL9HzP/ISYTYkthvhq2aNbwTPBZZSjqI3jBdvmZ7ZQ==";
+    hash = "sha512-yqQdbU3xHUjt76eX4PvupKWLOuYhabMyHVlzrCsGasBKFwpuQVPHq/lFvAk0sU0vf0IvqZ4iTKDbHQfZWCBtqQ==";
   };
   dependencies = [
+    {
+      name = "jsonc-parser";
+      source = fetchurl {
+        url = "https://registry.npmjs.org/jsonc-parser/-/jsonc-parser-3.3.1.tgz";
+        hash = "sha512-HUgH65KyejrUFPvHFPbqOY0rsFip3Bo5wb4ngvdi1EpCYWUQDC5V+Y7mZws+DLkr4M//zQJoanu1SP+87Dv1oQ==";
+      };
+    }
     {
       name = "node-addon-api";
       source = fetchurl {
@@ -37,6 +44,13 @@
       source = fetchurl {
         url = "https://registry.npmjs.org/web-tree-sitter/-/web-tree-sitter-0.26.9.tgz";
         hash = "sha512-YJwSHANl6XFgeEjB8nitgj0qZYt5gkIesJ4w2srS2wcLB4GUa4xcOkM0YaMsU6WNR53YVIkDSY7Ej4pf3IXtCA==";
+      };
+    }
+    {
+      name = "yaml";
+      source = fetchurl {
+        url = "https://registry.npmjs.org/yaml/-/yaml-2.9.0.tgz";
+        hash = "sha512-2AvhNX3mb8zd6Zy7INTtSpl1F15HW6Wnqj0srWlkKLcpYl/gMIMJiyuGq2KeI2YFxUPjdlB+3Lc10seMLtL4cA==";
       };
     }
     {
