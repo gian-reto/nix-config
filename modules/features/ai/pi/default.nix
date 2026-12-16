@@ -10,6 +10,12 @@
   deviceIdentifier = "${builtins.substring 0 8 deviceIdentifierHash}-${builtins.substring 8 4 deviceIdentifierHash}-5${builtins.substring 13 3 deviceIdentifierHash}-8${builtins.substring 17 3 deviceIdentifierHash}-${builtins.substring 20 12 deviceIdentifierHash}";
   env = import ../env.nix;
   extensionPackages = import ./extensions {inherit pkgs;};
+  models = [
+    "claude-bridge/claude-opus-5-5"
+    "claude-bridge/claude-fable-5-2"
+    "openai/gpt-6.3-astra"
+    "openrouter/google/gemini-4-neon"
+  ];
   apparmorProfileName = "apparmor-pi-${deviceIdentifier}";
   apparmorProfile = pkgs.runCommand "pi-apparmor-profile" {} ''
     substitute ${./profile.apparmor} "$out" \
@@ -110,6 +116,9 @@ in {
           excludedEnvironmentVariables = builtins.attrNames env;
         };
         ".pi/agent/pi-herdsman/config.json".source = jsonFormat.generate "pi-herdsman.json" {
+          allowAgentModelOverrides = true;
+          # Exclude models that are billed per token.
+          allowedAgentModels = lib.filter (model: !(lib.hasPrefix "openrouter/" model)) models;
           contextRetirement = false;
           spawnPlacement = "subtree";
         };
@@ -134,13 +143,7 @@ in {
           ];
           deviceId = deviceIdentifier;
           enableAnalytics = false;
-          enabledModels = [
-            "claude-bridge/claude-opus-5-5"
-            "claude-bridge/claude-fable-5-2"
-            "openai/gpt-6.2-sol"
-            "openai/gpt-6.3-astra"
-            "openrouter/google/gemini-4-neon"
-          ];
+          enabledModels = models;
           lastChangelogVersion = pkgs.pi-coding-agent.version;
           packages = [
             "${extensionPackages.piApparmorExecutor}"
